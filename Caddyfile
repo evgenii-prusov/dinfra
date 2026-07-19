@@ -1,0 +1,15 @@
+{
+	email {$ACME_EMAIL}
+}
+
+{$DTASKS_DOMAIN} {
+	reverse_proxy dtasks-app:8000
+}
+
+# Uncomment together with DCASH_DOMAIN in .env once dengi.dev DNS points at
+# this VM and the dcash app container is deployed (joins the "web" network
+# with alias "dcash-app"):
+#
+# {$DCASH_DOMAIN} {
+# 	reverse_proxy dcash-app:8000
+# }
