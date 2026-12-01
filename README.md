@@ -3,18 +3,20 @@
 The one compose stack on the Oracle Cloud VM that owns ports **80/443**:
 a single [Caddy](https://caddyserver.com) container terminating HTTPS
 (automatic Let's Encrypt certs) and reverse-proxying each domain to its
-app's container. App stacks (dtasks, dcash, …) publish no ports themselves —
+app's container. App stacks (dtasks, dcash, dlists, …) publish no ports themselves —
 they join the shared docker network and get a site block here.
 
 ```
 Internet ──▶ caddy (this repo, ~/dinfra, ports 80/443)
                 │  docker network "web" (external)
                 ├── dtasks.dev  → dtasks-app:8000   (~/dtasks compose stack)
-                └── dengi.dev   → dcash-app:8000    (~/dcash compose stack)
+                ├── dengi.dev   → dcash-app:8000    (~/dcash compose stack)
+                └── dlists.dev  → dlists-app:8000   (~/dlists compose stack)
 ```
 
 Related repos: [dtasks](https://github.com/evgenii-prusov/dtasks) ·
-[dcash](https://github.com/evgenii-prusov/dcash). The VM itself is
+[dcash](https://github.com/evgenii-prusov/dcash) ·
+[dlists](https://github.com/evgenii-prusov/dlists). The VM itself is
 provisioned by Terraform in `dtasks/infra/` (candidate to migrate here
 someday).
 
